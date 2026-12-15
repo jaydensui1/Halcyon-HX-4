@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hx4sim"
+version = "0.1.0"
+description = "Halcyon HX-4 supersonic afterburning engine simulation: cycle, combustion, fuels, structures, noise, sequences and qualification tests"
+requires-python = ">=3.9"
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[project.scripts]
+hx4sim = "hx4sim.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["hx4sim*"]
+
+[tool.setuptools.package-data]
+hx4sim = ["data/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["slow: takes more than ~10 s"]
